@@ -6,7 +6,7 @@ const Hero: React.FC = () => {
     <section className="relative overflow-hidden group">
       <div className="flex min-h-[440px] flex-col gap-6 bg-cover bg-center bg-no-repeat rounded-3xl items-start justify-end p-8 md:p-14 relative shadow-2xl transition-all duration-700 hover:shadow-primary/20" 
            style={{ 
-             backgroundImage: 'linear-gradient(to top, rgba(10, 15, 20, 0.9) 0%, rgba(19, 127, 236, 0.4) 60%, rgba(0, 0, 0, 0.1) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAC9iNV3LcE9AeuS-DKBeoGWvu80R_QFeWJtqupU0Om9TEqxJqWK-LTPBiHLwAzrq5tGnd94Swt5PlPifYlxdBGZDAFiLMBdsXisnOfSQdactGCBtQT2mAXNADPhAQzOhqwem0-4jHX6hZlEMragh8N2qoGxpKpIFJjnMmgPafocF0MDqPIbn_4bkR4hQZOGgtOc4VoWLQMzk2jpRqSVtZD95wyBlWeCUvcD1y0AflULkW1vBBjorvv1G46mODpQhD_FZmsKXmgaQI")' 
+             backgroundImage: 'linear-gradient(to top, rgba(10, 15, 20, 0.9) 0%, rgba(19, 127, 236, 0.4) 60%, rgba(0, 0, 0, 0.1) 100%), url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop")' 
            }}>
         
         {/* Animated Background Element */}
@@ -26,12 +26,12 @@ const Hero: React.FC = () => {
         </div>
 
         <div className="flex gap-4 relative z-10">
-          <button className="group/btn flex min-w-[160px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-8 bg-white text-[#0a0f14] text-base font-black leading-normal tracking-wide hover:bg-primary hover:text-white transition-all shadow-xl active:scale-95">
+          <a href="/newsletter" className="group/btn flex min-w-[160px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-8 bg-white text-[#0a0f14] text-base font-black leading-normal tracking-wide hover:bg-primary hover:text-white transition-all shadow-xl active:scale-95 no-underline">
             <span className="flex items-center gap-2">
               Review Document
               <span className="material-symbols-outlined text-lg group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
             </span>
-          </button>
+          </a>
           <button className="hidden sm:flex items-center justify-center size-14 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white/20 transition-all">
             <span className="material-symbols-outlined">bookmark</span>
           </button>

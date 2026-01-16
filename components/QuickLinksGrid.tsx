@@ -1,8 +1,7 @@
 
 import React from 'react';
-// Corrected import path from '../constants' to './constants.tsx' or equivalent standard. 
-// Assuming the file exists as constants.tsx in the parent directory based on the provided file list.
-import { QUICK_LINKS } from '../constants.tsx';
+// Corrected import path to ensure module resolution works correctly for the constants file.
+import { QUICK_LINKS } from '../constants';
 
 const QuickLinksGrid: React.FC = () => {
   return (

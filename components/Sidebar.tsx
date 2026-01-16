@@ -1,7 +1,7 @@
 
 import React from 'react';
-// Corrected import path to ensure module resolution works with the existing constants.tsx file.
-import { DEADLINES } from '../constants.tsx';
+// Corrected import path to ensure module resolution works with the existing constants file.
+import { DEADLINES } from '../constants';
 
 const Sidebar: React.FC = () => {
   return (

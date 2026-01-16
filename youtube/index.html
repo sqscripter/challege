@@ -8,18 +8,22 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,FILL@0..1&display=swap" rel="stylesheet"/>
-    <script>tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary": "#137fec", "background-dark": "#0a0f14" } } } }</script>
+    <script>
+        tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary": "#137fec", "background-dark": "#0a0f14" } } } }
+        if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
+    </script>
 </head>
-<body class="bg-[#f6f7f8] dark:bg-background-dark text-[#111418] dark:text-gray-100 font-sans">
+<body class="bg-[#f6f7f8] dark:bg-background-dark text-[#111418] dark:text-gray-100 font-sans transition-colors duration-200">
     <div class="max-w-[1400px] mx-auto px-4 md:px-20 py-10">
-        <a href="/" class="flex items-center gap-2 text-primary font-black mb-8">
+        <a href="/" class="flex items-center gap-2 text-primary font-black mb-8 hover:opacity-80 no-underline">
             <span class="material-symbols-outlined">arrow_back</span> Back to Dashboard
         </a>
         <h1 class="text-5xl font-black tracking-tighter mb-10">YouTube Lectures</h1>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div class="bg-white dark:bg-gray-900 rounded-3xl overflow-hidden border border-gray-100 dark:border-gray-800 group">
+            <!-- Video Card 1 -->
+            <div class="bg-white dark:bg-gray-900 rounded-3xl overflow-hidden border border-gray-100 dark:border-gray-800 group cursor-pointer transition-all hover:shadow-xl shadow-sm">
                 <div class="aspect-video bg-gray-200 relative">
-                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800" class="w-full h-full object-cover"/>
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800&fit=crop" class="w-full h-full object-cover"/>
                     <div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
                         <span class="material-symbols-outlined text-white text-6xl">play_circle</span>
                     </div>
@@ -30,7 +34,34 @@
                     <p class="text-sm text-gray-500">Dr. Sarah Chen • 45 mins</p>
                 </div>
             </div>
-            <!-- More cards... -->
+            <!-- Video Card 2 -->
+            <div class="bg-white dark:bg-gray-900 rounded-3xl overflow-hidden border border-gray-100 dark:border-gray-800 group cursor-pointer transition-all hover:shadow-xl shadow-sm">
+                <div class="aspect-video bg-gray-200 relative">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&fit=crop" class="w-full h-full object-cover"/>
+                    <div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="material-symbols-outlined text-white text-6xl">play_circle</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="text-xs font-black text-red-500 uppercase mb-2">Computer Science</p>
+                    <h3 class="text-xl font-black mb-2">Data Structures & Algorithms</h3>
+                    <p class="text-sm text-gray-500">Prof. James Wilson • 32 mins</p>
+                </div>
+            </div>
+            <!-- Video Card 3 -->
+            <div class="bg-white dark:bg-gray-900 rounded-3xl overflow-hidden border border-gray-100 dark:border-gray-800 group cursor-pointer transition-all hover:shadow-xl shadow-sm">
+                <div class="aspect-video bg-gray-200 relative">
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=800&fit=crop" class="w-full h-full object-cover"/>
+                    <div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="material-symbols-outlined text-white text-6xl">play_circle</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="text-xs font-black text-red-500 uppercase mb-2">World History</p>
+                    <h3 class="text-xl font-black mb-2">The Industrial Revolution</h3>
+                    <p class="text-sm text-gray-500">Dr. Elena Rodriguez • 58 mins</p>
+                </div>
+            </div>
         </div>
     </div>
 </body>

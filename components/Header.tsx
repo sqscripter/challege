@@ -13,24 +13,24 @@ const Header: React.FC<HeaderProps> = ({ darkMode, onToggleDarkMode }) => {
       <div className="max-w-[1400px] mx-auto flex items-center justify-between whitespace-nowrap">
         <div className="flex items-center gap-10">
           {/* Logo */}
-          <div className="flex items-center gap-3 text-primary group cursor-pointer">
+          <a href="/" className="flex items-center gap-3 text-primary group cursor-pointer no-underline">
             <div className="size-8 transition-transform group-hover:scale-110">
               <svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
                 <path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z"></path>
               </svg>
             </div>
             <h2 className="text-[#111418] dark:text-white text-2xl font-black leading-tight tracking-tighter">EduPortal</h2>
-          </div>
+          </a>
 
           <SearchAssistant />
         </div>
 
         <div className="flex items-center gap-6">
           <nav className="hidden lg:flex items-center gap-8">
-            <a className="text-primary text-sm font-bold" href="#">Dashboard</a>
-            <a className="text-[#111418] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Courses</a>
-            <a className="text-[#111418] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Library</a>
-            <a className="text-[#111418] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Settings</a>
+            <a className="text-primary text-sm font-bold" href="/">Dashboard</a>
+            <a className="text-[#111418] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="/youtube">YouTube</a>
+            <a className="text-[#111418] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="/newsletter">Newsletter</a>
+            <a className="text-[#111418] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="/archive">Archive</a>
           </nav>
           
           <div className="flex items-center gap-3">
@@ -50,7 +50,7 @@ const Header: React.FC<HeaderProps> = ({ darkMode, onToggleDarkMode }) => {
             </button>
             
             <div className="ml-2 bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary ring-4 ring-primary/5 cursor-pointer hover:scale-105 transition-transform" 
-              style={{ backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuBpz0Yzu2m_HEk2MHmlVkVr2MlYG8gnqF0dxHGYFREls0W2Ro6Kqu1ToA-DCdf8LjVHWYVibwuzGsGd3c_CH2FdR_Wg96QZR4MdHdi1swrYYPqJsLjrIhfYLVUWCcKkTcvdBJCCnEHzPT6xSrRvhfS1DxWWf351StFuCoiOj2u9KG-1_r2BokcbQ22f9qx_Npmsk4itL0WXV00W0eeFg0i-avknxAYHmKxUDRgK0JtZYziwsNNXWR83ISeWwAERJyquLiAHe3_b48o")' }}
+              style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=200&h=200&fit=crop")' }}
             />
           </div>
         </div>
