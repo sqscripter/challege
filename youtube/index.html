@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>EduPortal - YouTube Feed</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,FILL@0..1&display=swap" rel="stylesheet"/>
+    <script>tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary": "#137fec", "background-dark": "#0a0f14" } } } }</script>
+</head>
+<body class="bg-[#f6f7f8] dark:bg-background-dark text-[#111418] dark:text-gray-100 font-sans">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-20 py-10">
+        <a href="/" class="flex items-center gap-2 text-primary font-black mb-8">
+            <span class="material-symbols-outlined">arrow_back</span> Back to Dashboard
+        </a>
+        <h1 class="text-5xl font-black tracking-tighter mb-10">YouTube Lectures</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="bg-white dark:bg-gray-900 rounded-3xl overflow-hidden border border-gray-100 dark:border-gray-800 group">
+                <div class="aspect-video bg-gray-200 relative">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800" class="w-full h-full object-cover"/>
+                    <div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="material-symbols-outlined text-white text-6xl">play_circle</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="text-xs font-black text-red-500 uppercase mb-2">Physics 101</p>
+                    <h3 class="text-xl font-black mb-2">Introduction to Quantum Mechanics</h3>
+                    <p class="text-sm text-gray-500">Dr. Sarah Chen • 45 mins</p>
+                </div>
+            </div>
+            <!-- More cards... -->
+        </div>
+    </div>
+</body>
+</html>

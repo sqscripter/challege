@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>EduPortal - Student Hub</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,FILL@0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#0a0f14",
+                    },
+                    fontFamily: { "sans": ["Inter", "sans-serif"] },
+                },
+            },
+        }
+    </script>
+    <style>
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-dropdown { animation: fadeIn 0.2s ease-out forwards; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+  }
+}
+</script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-gray-100 transition-colors duration-200 font-sans">
+
+    <header class="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-[#0a0f14]/80 backdrop-blur-md px-4 md:px-10 lg:px-20 py-3">
+        <div class="max-w-[1400px] mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-10">
+                <a href="/" class="flex items-center gap-3 text-primary group">
+                    <div class="size-8 transition-transform group-hover:scale-110">
+                        <svg fill="currentColor" viewBox="0 0 48 48"><path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z"></path></svg>
+                    </div>
+                    <h2 class="text-[#111418] dark:text-white text-2xl font-black tracking-tighter">EduPortal</h2>
+                </a>
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a class="text-primary text-sm font-bold" href="/">Dashboard</a>
+                    <a class="text-[#111418] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="/youtube">YouTube</a>
+                    <a class="text-[#111418] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="/newsletter">Newsletter</a>
+                    <a class="text-[#111418] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="/archive">Archive</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-3">
+                <button id="theme-toggle" class="flex items-center justify-center rounded-xl size-10 bg-gray-100 dark:bg-gray-800"><span class="material-symbols-outlined text-xl" id="theme-icon">dark_mode</span></button>
+                <div class="bg-cover rounded-full size-10 border-2 border-primary" style="background-image: url('https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=256&h=256&auto=format&fit=crop')"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 px-4 md:px-10 lg:px-20 py-8">
+        <div class="lg:col-span-8 flex flex-col gap-10">
+            <!-- Hero -->
+            <section class="relative overflow-hidden group">
+                <div class="flex min-h-[440px] flex-col gap-6 bg-cover bg-center rounded-3xl items-start justify-end p-8 md:p-14 relative shadow-2xl" 
+                     style="background-image: linear-gradient(to top, rgba(10, 15, 20, 0.9) 0%, rgba(19, 127, 236, 0.4) 60%), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1400&auto=format&fit=crop')">
+                    <h1 class="text-white text-4xl md:text-6xl font-black tracking-tighter">Campus Updates</h1>
+                    <p class="text-white/80 text-lg md:text-xl font-medium max-w-2xl">Check the latest Newsletter for deep dives into research opportunities.</p>
+                    <a href="/newsletter" class="bg-white text-black px-8 py-4 rounded-xl font-black hover:bg-primary hover:text-white transition-all">Read Now</a>
+                </div>
+            </section>
+
+            <!-- Quick Links -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 gap-5" id="quick-links-grid"></section>
+
+            <!-- Progress & Archive -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <section class="bg-primary/5 dark:bg-gray-900/50 rounded-3xl p-8 border border-primary/20">
+                    <h3 class="text-xl font-black mb-6">Progress</h3>
+                    <div class="w-full bg-gray-200 dark:bg-gray-800 h-4 rounded-full overflow-hidden mb-4"><div class="bg-primary h-full" style="width: 68%"></div></div>
+                    <p class="text-sm font-bold text-gray-500">68% of credits completed</p>
+                </section>
+
+                <!-- NEW Archive Section -->
+                <section class="bg-white dark:bg-gray-900 rounded-3xl p-8 border border-gray-100 dark:border-gray-800">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-black">Archive</h3>
+                        <a href="/archive" class="text-primary text-xs font-black uppercase">Browse All</a>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center gap-4 p-3 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer">
+                            <span class="material-symbols-outlined text-gray-400">history</span>
+                            <div>
+                                <p class="text-sm font-black">Spring 2023 Results</p>
+                                <p class="text-[10px] text-gray-400 uppercase">Released 6 months ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-3 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer">
+                            <span class="material-symbols-outlined text-gray-400">folder_zip</span>
+                            <div>
+                                <p class="text-sm font-black">Physics 101 Lecture Notes</p>
+                                <p class="text-[10px] text-gray-400 uppercase">Legacy Repository</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-4 flex flex-col gap-8">
+            <div class="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800">
+                <h2 class="text-2xl font-black mb-8 text-primary">Media Hub</h2>
+                <div class="flex flex-col gap-3">
+                    <a href="/youtube" class="flex items-center gap-4 p-4 rounded-2xl bg-red-500/10 text-red-500 border border-red-500/20 font-black">
+                        <span class="material-symbols-outlined">play_circle</span> YouTube Lectures
+                    </a>
+                    <a href="/newsletter" class="flex items-center gap-4 p-4 rounded-2xl bg-blue-500/10 text-blue-500 border border-blue-500/20 font-black">
+                        <span class="material-symbols-outlined">mail</span> Weekly Newsletter
+                    </a>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800" id="deadlines-list"></div>
+        </aside>
+    </main>
+
+    <footer class="bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 mt-20 py-12 px-4 md:px-10 lg:px-20">
+        <div class="max-w-[1400px] mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3 text-primary font-black text-2xl">EduPortal</div>
+            <div class="flex gap-8 text-xs font-black text-gray-400 uppercase">
+                <a href="/archive">Archive</a>
+                <a href="/youtube">YouTube</a>
+                <a href="/newsletter">Privacy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        const themeBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const applyTheme = () => {
+            const isDark = localStorage.getItem('theme') === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+            themeIcon.innerText = isDark ? 'light_mode' : 'dark_mode';
+        };
+        themeBtn.onclick = () => {
+            localStorage.setItem('theme', localStorage.getItem('theme') === 'dark' ? 'light' : 'dark');
+            applyTheme();
+        };
+
+        const render = () => {
+            const grid = document.getElementById('quick-links-grid');
+            const links = [
+                { title: 'YouTube Feed', desc: 'Latest lectures', icon: 'smart_display', color: 'bg-red-500', href: '/youtube' },
+                { title: 'Weekly Newsletter', desc: 'Campus insights', icon: 'newspaper', color: 'bg-blue-500', href: '/newsletter' }
+            ];
+            grid.innerHTML = links.map(l => `
+                <a href="${l.href}" class="p-7 bg-white dark:bg-gray-900 rounded-3xl border border-gray-100 dark:border-gray-800 hover:shadow-xl transition-all block">
+                    <div class="w-14 h-14 ${l.color}/10 rounded-2xl flex items-center justify-center text-primary mb-4">
+                        <span class="material-symbols-outlined text-3xl">${l.icon}</span>
+                    </div>
+                    <h3 class="text-xl font-black">${l.title}</h3>
+                    <p class="text-gray-500 text-sm font-medium">${l.desc}</p>
+                </a>
+            `).join('');
+        };
+        applyTheme();
+        render();
+    </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "name": "EduPortal Dashboard",
+  "description": "A high-fidelity, real-world educational dashboard with dark mode, interactive quick links, and a functional Gemini-powered search assistant.",
+  "requestFramePermissions": []
+}
